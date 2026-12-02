@@ -1,0 +1,7 @@
+# KiCad: file lokal dan cadangan
+*-backups/
+*.lck
+fp-info-cache
+*.kicad_prl
+_autosave-*
+output/

@@ -1,0 +1,16 @@
+(version 1)
+
+# Arus motor 8520 bisa ~1,5-2 A saat puncak: jalur MOT- minimal 0.8 mm (~2 A, IPC-2221, tembaga 1 oz)
+(rule "Jalur motor MOT- minimal 0.8 mm"
+  (condition "A.NetName == 'MOT*'")
+  (constraint track_width (min 0.8mm)))
+
+# VBAT: spine/bus utama pakai 1.0 mm; cabang kecil (ke R9 dan pad BAT XIAO) boleh 0.3 mm
+(rule "VBAT minimal 0.3 mm"
+  (condition "A.NetName == 'VBAT'")
+  (constraint track_width (min 0.3mm)))
+
+# Kepala baut M2 (diameter ~3.8 mm) menekan area di sekitar lubang
+(rule "Jarak tembaga ke lubang baut M2"
+  (condition "A.Pad_Type == 'NPTH, mechanical' || B.Pad_Type == 'NPTH, mechanical'")
+  (constraint hole_clearance (min 0.8mm)))
